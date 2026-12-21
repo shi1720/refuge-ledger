@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Refuge Ledger</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Refuge Ledger</h1>
+      <p>Check how much meadow habitat a mowing plan leaves uncut.</p>
+      <div class="actions no-print">
+        <button type="button" class="quiet" id="example">Load example</button>
+        <label class="file-label quiet">Open saved plan<input type="file" id="import" accept=".json,application/json"></label>
+        <button type="button" class="quiet" id="save">Save plan</button>
+      </div>
+    </header>
+    <form id="edit" class="no-print">
+      <section class="panel">
+        <h2>Site</h2>
+        <div class="site-fields">
+          <label>Site name<input id="site" required maxlength="80"></label>
+          <label>Refuge floor (%)<input id="floor" type="number" min="1" max="100" step="1" required></label>
+        </div>
+        <p class="hint">Use a floor chosen by the site steward. The example uses a fictional floor and areas.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>Patches</h2><button id="add-patch" class="quiet" type="button">Add patch</button></div>
+        <div id="patches"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>Scheduled changes</h2><button id="add-event" class="quiet" type="button">Add change</button></div>
+        <p class="hint">Return a patch to refuge only on an inspection date the site steward can confirm.</p>
+        <div id="events"></div>
+      </section>
+      <button type="submit">Check schedule</button>
+    </form>
+    <section class="panel report" aria-labelledby="report-title">
+      <div class="panel-title">
+        <h2 id="report-title">Schedule review</h2>
+        <div class="actions no-print">
+          <button type="button" class="quiet" id="csv" disabled>Download CSV</button>
+          <button type="button" class="quiet" id="print" disabled>Print review</button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="findings"></div>
+    </section>
+    <footer>
+      <p>Planning reference: <a href="https://xerces.org/pollinator-conservation/habitat-restoration/management">Xerces Society habitat management guidance</a>. The ledger records an area threshold chosen by a site steward.</p>
+    </footer>
+  </main>
+  <template id="patch-template">
+    <fieldset class="editor-row patch-row">
+      <legend></legend>
+      <label>Patch name<input data-key="name" required maxlength="50"></label>
+      <label>Area (m²)<input data-key="area" type="number" min="1" max="1000000" step="1" required></label>
+      <label class="check-label"><input data-key="refuge" type="checkbox"> Starts as refuge</label>
+      <button type="button" class="quiet">Remove patch</button>
+    </fieldset>
+  </template>
+  <template id="event-template">
+    <fieldset class="editor-row event-row">
+      <legend></legend>
+      <label>Date<input data-key="date" type="date" required></label>
+      <label>Patch<select data-key="patch" required></select></label>
+      <label>Change
+        <select data-key="action">
+          <option value="cut">Cut, leaves refuge</option>
+          <option value="restore">Return to refuge</option>
+        </select>
+      </label>
+      <button type="button" class="quiet">Remove change</button>
+    </fieldset>
+  </template>
+</body>
+</html>
