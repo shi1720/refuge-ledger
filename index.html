@@ -19,6 +19,7 @@
         <button type="button" class="quiet" id="save">Save plan</button>
       </div>
     </header>
+    <div class="workspace">
     <form id="edit" class="no-print">
       <section class="panel">
         <h2>Site</h2>
@@ -41,7 +42,7 @@
     </form>
     <section class="panel report" aria-labelledby="report-title">
       <div class="panel-title">
-        <h2 id="report-title">Schedule review</h2>
+        <h2 id="report-title" tabindex="-1">Schedule review</h2>
         <div class="actions no-print">
           <button type="button" class="quiet" id="csv" disabled>Download CSV</button>
           <button type="button" class="quiet" id="print" disabled>Print review</button>
@@ -50,6 +51,7 @@
       <p id="status" role="status"></p>
       <div id="findings"></div>
     </section>
+    </div>
     <footer>
       <p>Planning reference: <a href="https://xerces.org/pollinator-conservation/habitat-restoration/management">Xerces Society habitat management guidance</a>. The ledger records an area threshold chosen by a site steward.</p>
     </footer>

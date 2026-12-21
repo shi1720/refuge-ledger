@@ -198,6 +198,7 @@ function download(contents, type, filename) {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   run();
+  q("#report-title").focus();
 });
 form.addEventListener("input", (event) => {
   if (event.target.matches('[data-key="name"],[data-key="patch"]')) updateRows();
