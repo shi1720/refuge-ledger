@@ -99,7 +99,7 @@ function showPlan(plan) {
   patchList.replaceChildren();
   eventList.replaceChildren();
   const ids = new Map();
-  for (const patch of plan.patches) ids.set(patch.name, appendPatch(patch).dataset.patchId);
+  for (const patch of plan.patches) ids.set(patch.name.trim(), appendPatch(patch).dataset.patchId);
   for (const event of plan.events) appendEvent(event, ids.get(event.patch));
   updateRows();
   run();
